@@ -318,6 +318,29 @@ legend, .config label.titre { font-weight: 500; font-size: var(--t-s); margin-bo
 .ongle-etape { margin: 1.1rem 0 .5rem; font-size: var(--t-s); font-weight: 500; }
 .nuancier label.standard span:first-child { background: #fbfaf7; }
 
+/* Embouts : 6 à choisir parmi 9 */
+.emb-compteur { margin: .7rem 0 .2rem; font-size: var(--t-s); font-weight: 500; }
+.embouts-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .6rem; }
+.embouts-grille input { position: absolute; opacity: 0; pointer-events: none; }
+.embouts-grille label {
+  position: relative; display: grid; grid-template-rows: auto 1fr; gap: .4rem; padding: .35rem .35rem .55rem;
+  border: 1px solid var(--trait); border-radius: 6px; background: var(--surface); cursor: pointer; min-height: 44px;
+}
+.embouts-grille img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; opacity: .55; transition: opacity .2s ease; }
+.embouts-grille .num {
+  position: absolute; top: .55rem; left: .55rem; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  display: grid; place-items: center; font: 600 .8rem/1 var(--sans); background: var(--blanc); color: var(--charbon);
+  border: 1px solid var(--trait);
+}
+.embouts-grille .nom { font-size: var(--t-xs); font-weight: 500; line-height: 1.25; }
+.embouts-grille .nom small { display: block; font-size: .75rem; font-weight: 400; color: var(--charbon-doux); }
+.embouts-grille input:checked + label { border-color: var(--charbon); box-shadow: inset 0 0 0 1px var(--charbon); }
+.embouts-grille input:checked + label img { opacity: 1; }
+.embouts-grille input:checked + label .num { background: var(--charbon); color: var(--blanc); border-color: var(--charbon); }
+.embouts-grille input:focus-visible + label { outline: 2px solid var(--lilas-encre); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .embouts-grille img { transition: none; } }
+.embouts-config .aviso { color: var(--charbon); font-weight: 500; margin: .2rem 0 .4rem; }
+
 .prix-detail { font-size: var(--t-s); color: var(--charbon-doux); margin-top: .2rem; }
 .total-commande { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--trait); padding-top: .9rem; }
 .total-commande strong { font: 500 1.6rem/1 var(--serif); }

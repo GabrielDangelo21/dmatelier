@@ -16,6 +16,7 @@ const TEXTES = {
     bonjour: "Bonjour DM Atelier ! Je souhaite commander :",
     produit: "Kit doigt de démonstration 3D (doigt 20 cm, 4 ongles, 6 embouts et support, 2 limes)",
     ongles: "Ongles en couleur",
+    embouts: "Embouts",
     logo: "Logo sur le support : je joins le fichier à ce message.",
     gravure: (nom) => `Gravure « ${nom} »`,
     sansGravure: "Kit normal, gravé Dayse Marques",
@@ -150,6 +151,27 @@ if (form) {
   if (depuisUrl) champ.value = depuisUrl.slice(0, Number(champ.maxLength) || 16);
 
   const choisi = (nom) => form.querySelector(`input[name="${nom}"]:checked`);
+
+  // Embouts : la cliente en choisit exactement 6 parmi 9.
+  const EMBOUTS_KIT = 6;
+  const cases = [...form.querySelectorAll('input[name="embout"]')];
+  const compteur = form.querySelector("#emb-compteur");
+  const aviso = form.querySelector("#emb-aviso");
+  const embouts = () => cases.filter((c) => c.checked).map((c) => Number(c.value)).sort((a, b) => a - b);
+  const majEmbouts = () => {
+    const n = embouts().length;
+    if (compteur) compteur.textContent = compteur.dataset.modele.replace("{n}", n).replace("{total}", EMBOUTS_KIT);
+  };
+  const avisar = (texte) => { aviso.textContent = texte; aviso.hidden = false; };
+  cases.forEach((c) => c.addEventListener("change", () => {
+    if (c.checked && embouts().length > EMBOUTS_KIT) {
+      c.checked = false;
+      avisar(aviso.dataset.cheio);
+    } else aviso.hidden = true;
+    majEmbouts();
+  }));
+  majEmbouts();
+
   const maj = () => {
     const nom = champ.value.trim();
     const ongles = Object.entries(couleursOngles).filter(([, c]) => c).map(([f, c]) => `${nomsOngles[f]} en ${c.toLowerCase()}`).join(", ");
@@ -174,6 +196,7 @@ if (form) {
       nom ? T.gravure(nom) : T.sansGravure,
       ...(perso && T.perso ? [`${T.perso}${T.sep}+${eur(PRIX.perso)}`] : []),
       `${T.anneaux}${T.sep}${couleur}`,
+      ...(cases.length && T.embouts ? [`${T.embouts}${T.sep}${cases.filter((c) => c.checked).map((c) => `${c.value}. ${c.dataset.nom}`).join(", ")}`] : []),
       ...(coul && T.ongles ? [`${T.ongles} (+${eur(PRIX.couleurs)})${T.sep}${ongles}`] : []),
       ...(logoCharge && T.logo ? [T.logo] : []),
       ...(T.total ? [`${T.total}${T.sep}${eur(total)}`] : []),
@@ -203,8 +226,16 @@ if (form) {
     // panier.js est chargé après ce fichier : on cherche Panier au moment du clic.
     ajouterKit.addEventListener("click", () => {
       if (typeof Panier === "undefined") return;
+      const choix = embouts();
+      if (cases.length && choix.length !== EMBOUTS_KIT) {
+        const manque = EMBOUTS_KIT - choix.length;
+        avisar(manque === 1 ? aviso.dataset.falta1 : aviso.dataset.falta.replace("{x}", manque));
+        form.querySelector("#embouts").scrollIntoView({ behavior: calme.matches ? "auto" : "smooth", block: "start" });
+        aviso.focus({ preventScroll: true });
+        return;
+      }
       const ongles = Object.fromEntries(Object.entries(couleursOngles).filter(([, c]) => c));
-      Panier.ajouter({ type: "kit", qte: 1, opts: { nom: champ.value.trim(), anneaux: "Rouge", ongles } });
+      Panier.ajouter({ type: "kit", qte: 1, opts: { nom: champ.value.trim(), anneaux: "Rouge", embouts: choix, ongles } });
       const ok = form.querySelector("#kit-ajoute");
       ok.hidden = false;
       ok.focus();

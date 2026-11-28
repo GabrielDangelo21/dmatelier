@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kit doigt de démonstration 3D, personnalisé | DM Atelier</title>
-<meta name="description" content="Doigt de démonstration de 20 cm, 4 ongles interchangeables, 6 embouts de démonstration avec support et 2 limes. Imprimé en 3D à la commande par DM Atelier.">
+<meta name="description" content="Doigt de démonstration de 20 cm, 4 ongles interchangeables, 6 embouts de démonstration à choisir parmi 9, avec support, et 2 limes. Imprimé en 3D à la commande par DM Atelier.">
 <meta name="site-kind" content="product">
 <meta name="theme-color" content="#f5ede1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DM Atelier">
 <meta property="og:title" content="Kit doigt de démonstration 3D, personnalisé | DM Atelier">
-<meta property="og:description" content="Doigt de démonstration de 20 cm, 4 ongles interchangeables, 6 embouts de démonstration avec support et 2 limes. Imprimé en 3D à la commande par DM Atelier.">
+<meta property="og:description" content="Doigt de démonstration de 20 cm, 4 ongles interchangeables, 6 embouts de démonstration à choisir parmi 9, avec support, et 2 limes. Imprimé en 3D à la commande par DM Atelier.">
 <meta name="twitter:card" content="summary">
 
 <link rel="stylesheet" href="assets/css/site.css">
@@ -71,17 +71,30 @@
           <ul>
             <li>1 doigt de démonstration grand format de 20 cm</li>
             <li>4 formes d&#x27;ongles interchangeables (couleurs au choix avec supplément)</li>
-            <li>6 embouts de démonstration :
-              <ul>
-                <li>Embout de dépose</li><li>Embout pour le dessous de l&#x27;ongle</li><li>Embout flamme</li>
-                <li>Embout olive</li><li>Embout boule</li><li>Embout émeri</li>
-                <li>Support pour les embouts</li>
-              </ul>
-            </li>
+            <li>6 embouts de démonstration, à choisir parmi 9</li>
+            <li>Support pour les embouts</li>
             <li>2 limes</li>
           </ul>
           <p class="offert">Offert : bâtonnets de buis.</p>
         </div>
+
+        <fieldset class="embouts-config" id="embouts">
+          <legend>Vos 6 embouts</legend>
+          <p class="aide">Choisissez 6 embouts parmi les 9. La sélection proposée est celle que j&#x27;utilise en formation : touchez un embout pour le retirer ou l&#x27;ajouter.</p>
+          <p class="emb-compteur" id="emb-compteur" aria-live="polite" data-modele="{n} / {total} embouts choisis"></p>
+          <p class="aide aviso" id="emb-aviso" tabindex="-1" role="status" hidden data-cheio="Vous avez déjà 6 embouts. Retirez-en un pour en choisir un autre." data-falta1="Il manque 1 embout : choisissez-en 6 pour ajouter le kit au panier." data-falta="Il manque {x} embouts : choisissez-en 6 pour ajouter le kit au panier."></p>
+          <div class="embouts-grille">
+            <input type="checkbox" name="embout" id="e1" value="1" data-nom="Olive diamant" checked><label for="e1"><img src="assets/img/embouts/embout-1.webp" width="360" height="480" alt="" loading="lazy"><span class="num">1</span><span class="nom">Olive diamant</span></label>
+            <input type="checkbox" name="embout" id="e2" value="2" data-nom="Flamme diamant fine"><label for="e2"><img src="assets/img/embouts/embout-2.webp" width="360" height="480" alt="" loading="lazy"><span class="num">2</span><span class="nom">Flamme diamant fine</span></label>
+            <input type="checkbox" name="embout" id="e3" value="3" data-nom="Boule diamant" checked><label for="e3"><img src="assets/img/embouts/embout-3.webp" width="360" height="480" alt="" loading="lazy"><span class="num">3</span><span class="nom">Boule diamant</span></label>
+            <input type="checkbox" name="embout" id="e4" value="4" data-nom="Flamme carbure (embout d'en dessous)" checked><label for="e4"><img src="assets/img/embouts/embout-4.webp" width="360" height="480" alt="" loading="lazy"><span class="num">4</span><span class="nom">Flamme carbure <small>(embout d'en dessous)</small></span></label>
+            <input type="checkbox" name="embout" id="e5" value="5" data-nom="Mandrin droit (embout émeri)" checked><label for="e5"><img src="assets/img/embouts/embout-5.webp" width="360" height="480" alt="" loading="lazy"><span class="num">5</span><span class="nom">Mandrin droit <small>(embout émeri)</small></span></label>
+            <input type="checkbox" name="embout" id="e6" value="6" data-nom="Sapin carbure"><label for="e6"><img src="assets/img/embouts/embout-6.webp" width="360" height="480" alt="" loading="lazy"><span class="num">6</span><span class="nom">Sapin carbure</span></label>
+            <input type="checkbox" name="embout" id="e7" value="7" data-nom="Flamme diamant pointue" checked><label for="e7"><img src="assets/img/embouts/embout-7.webp" width="360" height="480" alt="" loading="lazy"><span class="num">7</span><span class="nom">Flamme diamant pointue</span></label>
+            <input type="checkbox" name="embout" id="e8" value="8" data-nom="Flamme diamant courte"><label for="e8"><img src="assets/img/embouts/embout-8.webp" width="360" height="480" alt="" loading="lazy"><span class="num">8</span><span class="nom">Flamme diamant courte</span></label>
+            <input type="checkbox" name="embout" id="e9" value="9" data-nom="Tonneau carbure à coupe croisée (embout de dépose)" checked><label for="e9"><img src="assets/img/embouts/embout-9.webp" width="360" height="480" alt="" loading="lazy"><span class="num">9</span><span class="nom">Tonneau carbure à coupe croisée <small>(embout de dépose)</small></span></label>
+          </div>
+        </fieldset>
 
         <fieldset>
           <label class="titre" for="gravure">Nom du salon à graver</label>

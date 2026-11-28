@@ -15,11 +15,19 @@ const CATALOGUE = {
 };
 const LIVRAISON_OFFERTE = 150; // Belgique
 const NOMS_ONGLES = { amande: "Amande", "carre-effile": "Carré effilé", naturelle: "Naturelle", squoval: "Squoval" };
+// Les 9 embouts (numéros des photos) : la cliente en choisit 6. Même liste dans checkout.mjs.
+const NOMS_EMBOUTS = {
+  1: "Olive diamant", 2: "Flamme diamant fine", 3: "Boule diamant",
+  4: "Flamme carbure (embout d'en dessous)", 5: "Mandrin droit (embout émeri)", 6: "Sapin carbure",
+  7: "Flamme diamant pointue", 8: "Flamme diamant courte", 9: "Tonneau carbure à coupe croisée (embout de dépose)",
+};
+const embOk = (e) => Array.isArray(e) && e.length === 6 && new Set(e).size === 6 && e.every((n) => NOMS_EMBOUTS[n]);
 const CLE_PANIER = "dm-panier";
 
 const Panier = {
   lire() {
-    try { const v = JSON.parse(localStorage.getItem(CLE_PANIER) || "[]"); return Array.isArray(v) ? v.filter((i) => CATALOGUE[i?.type]) : []; }
+    // Un kit mis au panier avant le choix des embouts n'est plus valable : on l'écarte.
+    try { const v = JSON.parse(localStorage.getItem(CLE_PANIER) || "[]"); return Array.isArray(v) ? v.filter((i) => CATALOGUE[i?.type] && (i.type !== "kit" || embOk(i.opts?.embouts))) : []; }
     catch { return []; }
   },
   ecrire(items) {
@@ -61,6 +69,7 @@ const Panier = {
     if (item.type === "kit") {
       const l = [o.nom ? `Gravure « ${o.nom} » (+${CATALOGUE.kit.perso} €)` : "Kit normal, gravé Dayse Marques"];
       l.push(`Anneaux : ${(o.anneaux || "rouge").toLowerCase()}`);
+      l.push(`Embouts : ${(o.embouts || []).map((n) => `${n}. ${NOMS_EMBOUTS[n].replace(/ \(.*\)$/, "")}`).join(", ")}`);
       const ong = Object.entries(o.ongles || {}).filter(([, v]) => v).map(([f, v]) => `${NOMS_ONGLES[f] || f} en ${v.toLowerCase()}`);
       l.push(ong.length ? `Ongles : ${ong.join(", ")} (+${CATALOGUE.kit.couleurs} €)` : "Ongles blancs");
       return l;

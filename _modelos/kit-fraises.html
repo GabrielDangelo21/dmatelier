@@ -71,17 +71,30 @@
           <ul>
             <li>{{kc_dedo}}</li>
             <li>{{kc_unhas}}</li>
-            <li>{{kc_pontas}}
-              <ul>
-                <li>{{kc_p1}}</li><li>{{kc_p2}}</li><li>{{kc_p3}}</li>
-                <li>{{kc_p4}}</li><li>{{kc_p5}}</li><li>{{kc_p6}}</li>
-                <li>{{kc_suporte}}</li>
-              </ul>
-            </li>
+            <li>{{kc_pontas}}</li>
+            <li>{{kc_suporte}}</li>
             <li>{{kc_limas}}</li>
           </ul>
           <p class="offert">{{kc_brinde}}</p>
         </div>
+
+        <fieldset class="embouts-config" id="embouts">
+          <legend>{{emb_titulo}}</legend>
+          <p class="aide">{{emb_ajuda}}</p>
+          <p class="emb-compteur" id="emb-compteur" aria-live="polite" data-modele="{{emb_contador}}"></p>
+          <p class="aide aviso" id="emb-aviso" tabindex="-1" role="status" hidden data-cheio="{{emb_cheio}}" data-falta1="{{emb_falta1}}" data-falta="{{emb_falta}}"></p>
+          <div class="embouts-grille">
+            <input type="checkbox" name="embout" id="e1" value="1" data-nom="Olive diamant" checked><label for="e1"><img src="{{r}}assets/img/embouts/embout-1.webp" width="360" height="480" alt="" loading="lazy"><span class="num">1</span><span class="nom">Olive diamant</span></label>
+            <input type="checkbox" name="embout" id="e2" value="2" data-nom="Flamme diamant fine"><label for="e2"><img src="{{r}}assets/img/embouts/embout-2.webp" width="360" height="480" alt="" loading="lazy"><span class="num">2</span><span class="nom">Flamme diamant fine</span></label>
+            <input type="checkbox" name="embout" id="e3" value="3" data-nom="Boule diamant" checked><label for="e3"><img src="{{r}}assets/img/embouts/embout-3.webp" width="360" height="480" alt="" loading="lazy"><span class="num">3</span><span class="nom">Boule diamant</span></label>
+            <input type="checkbox" name="embout" id="e4" value="4" data-nom="Flamme carbure (embout d'en dessous)" checked><label for="e4"><img src="{{r}}assets/img/embouts/embout-4.webp" width="360" height="480" alt="" loading="lazy"><span class="num">4</span><span class="nom">Flamme carbure <small>(embout d'en dessous)</small></span></label>
+            <input type="checkbox" name="embout" id="e5" value="5" data-nom="Mandrin droit (embout émeri)" checked><label for="e5"><img src="{{r}}assets/img/embouts/embout-5.webp" width="360" height="480" alt="" loading="lazy"><span class="num">5</span><span class="nom">Mandrin droit <small>(embout émeri)</small></span></label>
+            <input type="checkbox" name="embout" id="e6" value="6" data-nom="Sapin carbure"><label for="e6"><img src="{{r}}assets/img/embouts/embout-6.webp" width="360" height="480" alt="" loading="lazy"><span class="num">6</span><span class="nom">Sapin carbure</span></label>
+            <input type="checkbox" name="embout" id="e7" value="7" data-nom="Flamme diamant pointue" checked><label for="e7"><img src="{{r}}assets/img/embouts/embout-7.webp" width="360" height="480" alt="" loading="lazy"><span class="num">7</span><span class="nom">Flamme diamant pointue</span></label>
+            <input type="checkbox" name="embout" id="e8" value="8" data-nom="Flamme diamant courte"><label for="e8"><img src="{{r}}assets/img/embouts/embout-8.webp" width="360" height="480" alt="" loading="lazy"><span class="num">8</span><span class="nom">Flamme diamant courte</span></label>
+            <input type="checkbox" name="embout" id="e9" value="9" data-nom="Tonneau carbure à coupe croisée (embout de dépose)" checked><label for="e9"><img src="{{r}}assets/img/embouts/embout-9.webp" width="360" height="480" alt="" loading="lazy"><span class="num">9</span><span class="nom">Tonneau carbure à coupe croisée <small>(embout de dépose)</small></span></label>
+          </div>
+        </fieldset>
 
         <fieldset>
           <label class="titre" for="gravure">{{kit_nome}}</label>

@@ -25,6 +25,12 @@ const LIVRAISONS = [
 const ANNEAUX = ["Rouge"]; // « Autre couleur » passe par WhatsApp
 const COULEURS = ["Bordeaux", "Orange", "Jaune", "Vert", "Bleu", "Violet", "Fuchsia", "Rose pâle", "Blanc nacré", "Marron"];
 const ONGLES = { amande: "Amande", "carre-effile": "Carré effilé", naturelle: "Naturelle", squoval: "Squoval" };
+// Les 9 embouts (numéros des photos) : la cliente en choisit exactement 6. Même liste dans assets/js/panier.js.
+const EMBOUTS = {
+  1: "Olive diamant", 2: "Flamme diamant fine", 3: "Boule diamant",
+  4: "Flamme carbure (embout d'en dessous)", 5: "Mandrin droit (embout émeri)", 6: "Sapin carbure",
+  7: "Flamme diamant pointue", 8: "Flamme diamant courte", 9: "Tonneau carbure à coupe croisée (embout de dépose)",
+};
 
 const json = (status, data) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
 
@@ -47,11 +53,15 @@ function ligne(item) {
       if (!ONGLES[f] || !COULEURS.includes(v)) throw new Error("ongles");
       ongles[f] = v;
     }
+    const embouts = Array.isArray(o.embouts) ? o.embouts.map(Number) : [];
+    if (embouts.length !== 6 || new Set(embouts).size !== 6 || !embouts.every((n) => EMBOUTS[n])) throw new Error("embouts");
+    embouts.sort((a, b) => a - b);
     const avecCouleurs = Object.keys(ongles).length > 0;
     const prix = c.prix + (nom ? c.perso : 0) + (avecCouleurs ? c.couleurs : 0);
     const d = [
       nom ? `Gravure « ${nom} »` : "Kit normal, gravé Dayse Marques",
       `Anneaux ${anneaux.toLowerCase()}`,
+      `Embouts ${embouts.join("-")} : ${embouts.map((n) => EMBOUTS[n].replace(/ \(.*\)$/, "")).join(", ")}`,
       avecCouleurs ? "Ongles : " + Object.entries(ongles).map(([f, v]) => `${ONGLES[f]} ${v.toLowerCase()}`).join(", ") : "Ongles blancs",
     ];
     return { nom: c.nom, description: d.join(". "), prix, qte, image: c.img, resume: `${qte}x kit | ${d.join(" | ")}` };
