@@ -23,7 +23,7 @@ const LIVRAISONS = [
   { nom: "Belgique, à domicile DPD", prix: 7 },
 ];
 const ANNEAUX = ["Rouge"]; // « Autre couleur » passe par WhatsApp
-const COULEURS = ["Bordeaux", "Orange", "Jaune", "Vert", "Bleu", "Violet", "Fuchsia", "Rose pâle", "Blanc nacré", "Marron"];
+const COULEURS = ["Bordeaux", "Orange", "Jaune", "Vert", "Bleu", "Violet", "Fuchsia", "Rose pâle", "Blanc nacré", "Marron", "Or rose", "Bleu bébé", "Champagne", "Rose"];
 const ONGLES = { amande: "Amande", "carre-effile": "Carré effilé", naturelle: "Naturelle", squoval: "Squoval" };
 // Les 9 embouts (numéros des photos) : la cliente en choisit exactement 6. Même liste dans assets/js/panier.js.
 const EMBOUTS = {
