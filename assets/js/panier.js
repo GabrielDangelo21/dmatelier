@@ -27,7 +27,7 @@ const CLE_PANIER = "dm-panier";
 const Panier = {
   lire() {
     // Un kit mis au panier avant le choix des embouts n'est plus valable : on l'écarte.
-    try { const v = JSON.parse(localStorage.getItem(CLE_PANIER) || "[]"); return Array.isArray(v) ? v.filter((i) => CATALOGUE[i?.type] && (i.type !== "kit" || embOk(i.opts?.embouts))) : []; }
+    try { const v = JSON.parse((localStorage.getItem(CLE_PANIER) || "[]").replaceAll("Blanc nacré", "Blanc ivoire") /* ancien nom, paniers déjà remplis */); return Array.isArray(v) ? v.filter((i) => CATALOGUE[i?.type] && (i.type !== "kit" || embOk(i.opts?.embouts))) : []; }
     catch { return []; }
   },
   ecrire(items) {
