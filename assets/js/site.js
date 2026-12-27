@@ -1,4 +1,4 @@
-/* DM Atelier — commande par WhatsApp, sans base de données. */
+/* DM Atelier — configurateur du kit et liens WhatsApp (questions, envoi du logo après paiement). */
 
 // Numéro WhatsApp Business de la boutique, format international sans + ni espaces.
 // VIDE tant que le numéro n'existe pas : WhatsApp demande alors à qui envoyer.
@@ -7,65 +7,19 @@ const WHATSAPP = "32493733912"; // provisório: número do Gabriel até o WhatsA
 // Prix (flyer DM Atelier, 25/11) : kit normal gravé Dayse Marques, puis les options.
 const PRIX = { kit: 119, perso: 20, couleurs: 10 };
 
-// Textes du message WhatsApp, dans la langue de la page (<html lang>).
-// Les noms des options traduits viennent des data-label du HTML.
+// Messages WhatsApp, dans la langue de la page (<html lang>). WhatsApp sert aux questions et à
+// l'envoi du logo APRÈS le paiement : la commande se passe toujours par le panier.
 const TEXTES = {
   fr: {
-    sep: " : ",
     question: "Bonjour DM Atelier, j'ai une question : ",
-    bonjour: "Bonjour DM Atelier ! Je souhaite commander :",
-    produit: "Kit doigt de démonstration 3D (doigt 20 cm, 4 ongles, 6 embouts et support, 2 limes)",
-    ongles: "Ongles en couleur",
-    onglesListe: "Ongles",
-    blanc: "blanc",
-    embouts: "Embouts",
-    logo: "Logo sur le support : je joins le fichier à ce message.",
-    gravure: (nom) => `Gravure « ${nom} »`,
-    sansGravure: "Kit normal, gravé Dayse Marques",
-    perso: "Personnalisation (nom ou logo)",
-    total: "Total affiché",
+    logo: "Bonjour DM Atelier ! J'ai payé ma commande et je vous envoie mon logo à graver sur le support.\nNom utilisé pour la commande : ",
     kit: "Kit",
-    anneaux: "Anneaux",
-    autre: "autre couleur, à préciser : ",
-    fin: "Merci de m'indiquer les frais de livraison et le délai.",
-    livraison: "Livraison vers (pays et code postal) : ",
+    perso: "Personnalisation (nom ou logo)",
+    ongles: "Ongles en couleur",
   },
-  nl: {
-    sep: ": ",
-    question: "Hallo DM Atelier, ik heb een vraag: ",
-    bonjour: "Hallo DM Atelier! Ik wil graag bestellen:",
-    produit: "Demonstratiekit met frezen (6 frezen, houder, vinger, 5 nagels)",
-    gravure: (nom) => `Gravure: "${nom}"`,
-    sansGravure: "Zonder salonnaam",
-    anneaux: "Ringen",
-    autre: "andere kleur, namelijk: ",
-    fin: "Kunt u mij de prijs en de levertijd laten weten?",
-    livraison: "Levering naar (land en postcode): ",
-  },
-  de: {
-    sep: ": ",
-    question: "Hallo DM Atelier, ich habe eine Frage: ",
-    bonjour: "Hallo DM Atelier! Ich möchte bestellen:",
-    produit: "Demo-Set mit Fräsern (6 Fräser, Halter, Finger, 5 Nägel)",
-    gravure: (nom) => `Gravur: „${nom}“`,
-    sansGravure: "Ohne Studionamen",
-    anneaux: "Ringe",
-    autre: "andere Farbe, und zwar: ",
-    fin: "Bitte nennen Sie mir Preis und Lieferzeit.",
-    livraison: "Lieferung nach (Land und Postleitzahl): ",
-  },
-  en: {
-    sep: ": ",
-    question: "Hello DM Atelier, I have a question: ",
-    bonjour: "Hello DM Atelier! I would like to order:",
-    produit: "Nail drill bit demo kit (6 bits, stand, finger, 5 nails)",
-    gravure: (nom) => `Engraving: "${nom}"`,
-    sansGravure: "No salon name",
-    anneaux: "Rings",
-    autre: "another colour: ",
-    fin: "Could you tell me the price and lead time?",
-    livraison: "Delivery to (country and postcode): ",
-  },
+  nl: { question: "Hallo DM Atelier, ik heb een vraag: " },
+  de: { question: "Hallo DM Atelier, ich habe eine Frage: " },
+  en: { question: "Hello DM Atelier, I have a question: " },
 };
 const T = TEXTES[document.documentElement.lang] || TEXTES.fr;
 
@@ -84,6 +38,7 @@ function garderGravureDansLangues(valeur) {
 document.querySelectorAll("[data-wa-question]").forEach((a) => {
   a.href = waLien(T.question);
 });
+document.querySelectorAll("[data-wa-logo]").forEach((a) => { a.href = waLien(T.logo || T.question); });
 
 // Vidéo : lecture automatique sans son, sauf si la visiteuse a réduit les animations.
 // Le bouton met en pause et relance.
@@ -145,7 +100,7 @@ function gravureDuLogo(img) {
 }
 
 // Page du kit
-const couleursOngles = {}, nomsOngles = {};
+const couleursOngles = {};
 const form = document.querySelector("#config");
 if (form) {
   const champ = form.querySelector("#gravure");
@@ -173,7 +128,7 @@ if (form) {
     majEmbouts();
   }));
   majEmbouts();
-  // Panier et WhatsApp : pas de commande sans les 6 embouts. Dit combien il en manque.
+  // Pas de commande sans les 6 embouts. Dit combien il en manque.
   const emboutsComplets = () => {
     const manque = EMBOUTS_KIT - embouts().length;
     if (!cases.length || manque === 0) return true;
@@ -182,14 +137,23 @@ if (form) {
     aviso.focus({ preventScroll: true });
     return false;
   };
-  form.querySelector("#commander").addEventListener("click", (e) => { if (!emboutsComplets()) e.preventDefault(); });
+
+  // Autre couleur d'anneaux : la cliente doit écrire laquelle.
+  const anneauAutre = form.querySelector("#anneau-autre");
+  const anneauCouleur = form.querySelector("#anneau-couleur");
+  const anneauAviso = form.querySelector("#anneau-aviso");
+  const autreAnneau = () => choisi("anneaux").value === "Autre";
+  anneauCouleur.addEventListener("input", () => { anneauAviso.hidden = true; });
+  const anneauComplet = () => {
+    if (!autreAnneau() || anneauCouleur.value.trim()) return true;
+    anneauAviso.hidden = false;
+    anneauCouleur.focus();
+    return false;
+  };
 
   const maj = () => {
     const nom = champ.value.trim();
-    // Toujours les 4 ongles, blancs compris : sinon on croit qu'il en manque un.
-    const ongles = Object.entries(couleursOngles).map(([f, c]) => `${nomsOngles[f]} en ${(c || T.blanc || "").toLowerCase()}`).join(", ");
-    const anneau = choisi("anneaux");
-    const couleur = anneau.value === "Autre" ? T.autre : anneau.dataset.label.toLowerCase();
+    anneauAutre.hidden = !autreAnneau();
     const perso = !!(nom || logoCharge), coul = Object.values(couleursOngles).some(Boolean);
     const total = PRIX.kit + (perso ? PRIX.perso : 0) + (coul ? PRIX.couleurs : 0);
     const eur = (n) => `${n} €`; // espace insécable : « 20 € » ne se coupe pas
@@ -203,31 +167,6 @@ if (form) {
       detail.textContent = parts.join(", ");
       detail.hidden = parts.length === 1;
     }
-    const lignes = [
-      T.bonjour,
-      `${T.produit}${T.sep}${eur(PRIX.kit)}`,
-      nom ? T.gravure(nom) : T.sansGravure,
-      ...(perso && T.perso ? [`${T.perso}${T.sep}+${eur(PRIX.perso)}`] : []),
-      `${T.anneaux}${T.sep}${couleur}`,
-      ...(cases.length && T.embouts ? [`${T.embouts}${T.sep}${cases.filter((c) => c.checked).map((c) => `${c.value}. ${c.dataset.nom}`).join(", ")}`] : []),
-      ...(ongles && T.onglesListe ? [`${T.onglesListe}${coul ? ` (+${eur(PRIX.couleurs)})` : ""}${T.sep}${ongles}`] : []),
-      ...(logoCharge && T.logo ? [T.logo] : []),
-      ...(T.total ? [`${T.total}${T.sep}${eur(total)}`] : []),
-      T.livraison,
-      T.fin,
-    ];
-    const whats = form.querySelector("#commander");
-    whats.href = waLien(lignes.join("\n"));
-
-    // Paiement en ligne : pas pour un logo (à valider avant) ni une autre couleur d'anneaux (à préciser).
-    const payer = form.querySelector("#payer");
-    if (payer) {
-      const parWhats = logoCharge || anneau.value === "Autre";
-      payer.hidden = parWhats;
-      form.querySelector("#payer-nota").hidden = parWhats;
-      form.querySelector("#payer-whats").hidden = !parWhats;
-      whats.classList.toggle("clair", !parWhats);
-    }
     garderGravureDansLangues(nom);
   };
   form.addEventListener("input", maj);
@@ -239,10 +178,16 @@ if (form) {
     // panier.js est chargé après ce fichier : on cherche Panier au moment du clic.
     ajouterKit.addEventListener("click", () => {
       if (typeof Panier === "undefined") return;
-      if (!emboutsComplets()) return;
+      if (!emboutsComplets() || !anneauComplet()) return;
       const choix = embouts();
       const ongles = Object.fromEntries(Object.entries(couleursOngles).filter(([, c]) => c));
-      Panier.ajouter({ type: "kit", qte: 1, opts: { nom: champ.value.trim(), anneaux: "Rouge", embouts: choix, ongles } });
+      Panier.ajouter({ type: "kit", qte: 1, opts: {
+        nom: champ.value.trim(),
+        anneaux: autreAnneau() ? "Autre" : "Rouge",
+        ...(autreAnneau() ? { anneauxCouleur: anneauCouleur.value.trim() } : {}),
+        ...(logoCharge ? { logo: true } : {}), // le fichier arrive par WhatsApp après le paiement
+        embouts: choix, ongles,
+      } });
       const ok = form.querySelector("#kit-ajoute");
       ok.hidden = false;
       ok.focus();
@@ -250,7 +195,7 @@ if (form) {
   }
 
   // Forme + couleur : on choisit un ongle, puis sa couleur. Chaque ongle garde la sienne.
-  form.querySelectorAll('input[name="ongle-actif"]').forEach((i) => { nomsOngles[i.value] = i.dataset.nom; couleursOngles[i.value] = ""; });
+  form.querySelectorAll('input[name="ongle-actif"]').forEach((i) => { couleursOngles[i.value] = ""; });
   const etape = form.querySelector("#ongle-etape");
   const actif = () => form.querySelector('input[name="ongle-actif"]:checked');
   form.querySelectorAll('input[name="ongle-actif"]').forEach((i) => i.addEventListener("change", () => {

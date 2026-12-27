@@ -104,6 +104,7 @@
 
         <fieldset class="logo-client">
           <legend>Votre logo sur le support (+20 €)</legend>
+          <p class="logo-apos">Ajoutez votre logo ici pour l&#x27;inclure dans la commande. Vous nous envoyez ensuite le fichier sur WhatsApp, après le paiement.</p>
           <figure class="support-apercu" role="img" aria-label="Aperçu du support des embouts, face avant, avec votre logo ou le nom de votre salon gravé." style="background-image:url(assets/img/support-sans-logo.webp)">
             <div class="face"><canvas id="logo-canvas" aria-hidden="true"></canvas><span id="logo-nom" aria-hidden="true">Votre salon</span></div>
           </figure>
@@ -116,7 +117,7 @@
             <label for="logo-taille">Taille du logo</label>
             <input id="logo-taille" type="range" min="40" max="100" value="80">
           </div>
-          <p class="aide" id="logo-etat" data-ok="Aperçu indicatif : la gravure se fait en une couleur, sans dégradé. Nous validons le logo avec vous avant l&#x27;impression. Pensez à joindre le fichier dans le message WhatsApp." data-erro="Ce fichier ne peut pas être lu. Essayez un PNG ou un JPG." data-vazio="Facultatif. PNG, JPG ou SVG. Le fichier reste sur votre appareil : rien n&#x27;est envoyé tant que vous ne nous l&#x27;envoyez pas sur WhatsApp.">Facultatif. PNG, JPG ou SVG. Le fichier reste sur votre appareil : rien n&#x27;est envoyé tant que vous ne nous l&#x27;envoyez pas sur WhatsApp.</p>
+          <p class="aide" id="logo-etat" data-ok="Aperçu indicatif : la gravure se fait en une couleur, sans dégradé. Nous validons le logo avec vous avant l&#x27;impression." data-erro="Ce fichier ne peut pas être lu. Essayez un PNG ou un JPG." data-vazio="Facultatif. PNG, JPG ou SVG. L&#x27;aperçu reste sur votre appareil.">Facultatif. PNG, JPG ou SVG. L&#x27;aperçu reste sur votre appareil.</p>
         </fieldset>
 
         <fieldset>
@@ -125,7 +126,12 @@
             <input type="radio" name="anneaux" id="a1" value="Rouge" data-label="Rouge" checked><label for="a1"><span class="pastille" style="background:#d1262b"></span>Rouge</label>
             <input type="radio" name="anneaux" id="a2" value="Autre" data-label="Autre couleur"><label for="a2">Autre couleur</label>
           </div>
-          <p class="aide">Pour une autre couleur, précisez-la dans le message WhatsApp.</p>
+          <div class="anneau-autre" id="anneau-autre" hidden>
+            <label for="anneau-couleur">Quelle couleur d&#x27;anneaux ?</label>
+            <input class="champ" id="anneau-couleur" type="text" maxlength="30" placeholder="Par exemple : bleu marine" autocomplete="off" aria-describedby="anneau-aviso">
+            <p class="aide aviso" id="anneau-aviso" role="alert" hidden>Écrivez la couleur d&#x27;anneaux souhaitée pour ajouter le kit au panier.</p>
+          </div>
+          <p class="aide">Pour une autre couleur, écrivez laquelle : nous confirmons la teinte avec vous sur WhatsApp après le paiement.</p>
         </fieldset>
 
         <fieldset class="ongles-config">
@@ -161,21 +167,16 @@
           <p class="total-commande"><span>Total</span> <strong id="total-bas">119 €</strong></p>
           <button class="btn" type="button" id="payer">Ajouter au panier</button>
           <p class="ajoute" id="kit-ajoute" tabindex="-1" hidden>Ajouté au panier. <a href="panier.html">Voir le panier</a> <a href="accessoires.html">Voir les accessoires</a></p>
-          <p class="aide" id="payer-nota">Payez ensuite en ligne depuis le panier (Belgique). Ajoutez un accessoire pour atteindre la livraison offerte.</p>
-          <p class="aide aviso" id="payer-whats" hidden>Pour un logo, une autre couleur d&#x27;anneaux ou une livraison hors de Belgique, commandez sur WhatsApp : nous validons avec vous avant le paiement.</p>
-          <a class="btn clair" id="commander" href="https://wa.me/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7z" stroke-linejoin="round"/></svg>
-            Commander sur WhatsApp
-          </a>
-          <p class="aide">Sur WhatsApp, le message est prêt avec vos choix et le total. Vous recevez ensuite les frais de livraison, le délai et le lien de paiement.</p>
+          <p class="aide" id="payer-nota">Payez ensuite en ligne depuis le panier (livraison en Belgique). Ajoutez un accessoire pour atteindre la livraison offerte.</p>
+          <p class="aide duvida">Une question avant de commander ? <a href="https://wa.me/" data-wa-question target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a></p>
         </div>
 
         <div class="details-produit">
           <dl>
             <dt>Matière</dt><dd>Plastique PLA imprimé en 3D</dd>
             <dt>Usage</dt><dd>Démonstration en formation, pas pour la ponceuse</dd>
-            <dt>Livraison</dt><dd>Belgique (DPD) : 5 € en point relais, 7 € à domicile. Europe : sur WhatsApp. Offerte dès 150 € (Belgique) et 200 € (Europe).</dd>
-            <dt>Fabrication</dt><dd>Délai confirmé sur WhatsApp avant le paiement</dd>
+            <dt>Livraison</dt><dd>Belgique (DPD) : 5 € en point relais, 7 € à domicile. Autres pays : prix de l&#x27;envoi sur demande. Offerte dès 150 € (Belgique) et 200 € (Europe).</dd>
+            <dt>Fabrication</dt><dd>À la commande, délai donné sur WhatsApp après le paiement</dd>
             <dt>Retour</dt><dd>Kit gravé non retournable, sauf défaut</dd>
           </dl>
         </div>

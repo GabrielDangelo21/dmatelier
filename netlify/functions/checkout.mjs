@@ -22,7 +22,7 @@ const LIVRAISONS = [
   { nom: "Belgique, point relais DPD", prix: 5 },
   { nom: "Belgique, à domicile DPD", prix: 7 },
 ];
-const ANNEAUX = ["Rouge"]; // « Autre couleur » passe par WhatsApp
+const ANNEAUX = ["Rouge", "Autre"]; // « Autre » : la cliente écrit la couleur (anneauxCouleur)
 const COULEURS = ["Bordeaux", "Orange", "Jaune", "Vert", "Bleu", "Violet", "Fuchsia", "Rose pâle", "Blanc ivoire", "Marron", "Or rose", "Bleu bébé", "Champagne", "Rose"];
 const ONGLES = { amande: "Amande", "carre-effile": "Carré effilé", naturelle: "Naturelle", squoval: "Squoval" };
 // Les 9 embouts (numéros des photos) : la cliente en choisit exactement 6. Même liste dans assets/js/panier.js.
@@ -47,6 +47,9 @@ function ligne(item) {
     if (nom.length > 16) throw new Error("gravure");
     const anneaux = o.anneaux || "Rouge";
     if (!ANNEAUX.includes(anneaux)) throw new Error("anneaux");
+    const autre = typeof o.anneauxCouleur === "string" ? o.anneauxCouleur.trim() : "";
+    if (anneaux === "Autre" && (!autre || autre.length > 30)) throw new Error("anneaux");
+    const logo = o.logo === true; // le fichier arrive par WhatsApp après le paiement
     const ongles = {};
     for (const [f, v] of Object.entries(o.ongles || {})) {
       if (!v) continue;
@@ -57,10 +60,10 @@ function ligne(item) {
     if (embouts.length !== 6 || new Set(embouts).size !== 6 || !embouts.every((n) => EMBOUTS[n])) throw new Error("embouts");
     embouts.sort((a, b) => a - b);
     const avecCouleurs = Object.keys(ongles).length > 0;
-    const prix = c.prix + (nom ? c.perso : 0) + (avecCouleurs ? c.couleurs : 0);
+    const prix = c.prix + (nom || logo ? c.perso : 0) + (avecCouleurs ? c.couleurs : 0);
     const d = [
-      nom ? `Gravure « ${nom} »` : "Kit normal, gravé Dayse Marques",
-      `Anneaux ${anneaux.toLowerCase()}`,
+      [nom && `Gravure « ${nom} »`, logo && `${nom ? "logo" : "Logo"} sur le support (à envoyer sur WhatsApp)`].filter(Boolean).join(" et ") || "Kit normal, gravé Dayse Marques",
+      anneaux === "Autre" ? `Anneaux : autre couleur, ${autre}` : "Anneaux rouge",
       `Embouts ${embouts.join("-")} : ${embouts.map((n) => EMBOUTS[n].replace(/ \(.*\)$/, "")).join(", ")}`,
       "Ongles : " + Object.entries(ONGLES).map(([f, n]) => `${n} ${(ongles[f] || "blanc").toLowerCase()}`).join(", "),
     ];

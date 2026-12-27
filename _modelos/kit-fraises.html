@@ -104,6 +104,7 @@
 
         <fieldset class="logo-client">
           <legend>{{logo_titulo}}</legend>
+          <p class="logo-apos">{{logo_apos}}</p>
           <figure class="support-apercu" role="img" aria-label="{{logo_alt}}" style="background-image:url({{r}}assets/img/support-sans-logo.webp)">
             <div class="face"><canvas id="logo-canvas" aria-hidden="true"></canvas><span id="logo-nom" aria-hidden="true">{{defaut}}</span></div>
           </figure>
@@ -124,6 +125,11 @@
           <div class="choix">
             <input type="radio" name="anneaux" id="a1" value="Rouge" data-label="{{anel_vermelho}}" checked><label for="a1"><span class="pastille" style="background:#d1262b"></span>{{anel_vermelho}}</label>
             <input type="radio" name="anneaux" id="a2" value="Autre" data-label="{{anel_outro}}"><label for="a2">{{anel_outro}}</label>
+          </div>
+          <div class="anneau-autre" id="anneau-autre" hidden>
+            <label for="anneau-couleur">{{anel_qual}}</label>
+            <input class="champ" id="anneau-couleur" type="text" maxlength="30" placeholder="{{anel_exemplo}}" autocomplete="off" aria-describedby="anneau-aviso">
+            <p class="aide aviso" id="anneau-aviso" role="alert" hidden>{{anel_falta}}</p>
           </div>
           <p class="aide">{{kit_aneis_ajuda}}</p>
         </fieldset>
@@ -162,12 +168,7 @@
           <button class="btn" type="button" id="payer">{{pagar_botao}}</button>
           <p class="ajoute" id="kit-ajoute" tabindex="-1" hidden>{{acc_ajoute}} <a href="panier.html">{{acc_ver_panier}}</a> <a href="accessoires.html">{{kit_ver_acc}}</a></p>
           <p class="aide" id="payer-nota">{{pagar_nota}}</p>
-          <p class="aide aviso" id="payer-whats" hidden>{{pagar_whats}}</p>
-          <a class="btn clair" id="commander" href="https://wa.me/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7z" stroke-linejoin="round"/></svg>
-            {{org_botao}}
-          </a>
-          <p class="aide">{{org_botao_ajuda}}</p>
+          <p class="aide duvida">{{duvida_p}} <a href="https://wa.me/" data-wa-question target="_blank" rel="noopener">{{duvida_link}}</a></p>
         </div>
 
         <div class="details-produit">

@@ -57,18 +57,20 @@ const Panier = {
     if (item.type === "kit") {
       const o = item.opts || {};
       const couleurs = Object.values(o.ongles || {}).some(Boolean);
-      return c.prix + (o.nom ? c.perso : 0) + (couleurs ? c.couleurs : 0);
+      return c.prix + (o.nom || o.logo ? c.perso : 0) + (couleurs ? c.couleurs : 0);
     }
     if (item.type === "jetons") return (c.variantes[item.opts?.variante] || {}).prix || 0;
     return c.prix;
   },
   sousTotal() { return Panier.lire().reduce((s, i) => s + Panier.prixUnitaire(i) * i.qte, 0); },
-  // Lignes de détail lisibles (panier, message WhatsApp).
+  // Lignes de détail lisibles du panier.
   details(item) {
     const o = item.opts || {};
     if (item.type === "kit") {
-      const l = [o.nom ? `Gravure « ${o.nom} » (+${CATALOGUE.kit.perso} €)` : "Kit normal, gravé Dayse Marques"];
-      l.push(`Anneaux : ${(o.anneaux || "rouge").toLowerCase()}`);
+      const perso = [o.nom && `Gravure « ${o.nom} »`, o.logo && (o.nom ? "logo sur le support" : "Logo sur le support")].filter(Boolean);
+      const l = [perso.length ? `${perso.join(" et ")} (+${CATALOGUE.kit.perso} €)` : "Kit normal, gravé Dayse Marques"];
+      if (o.logo) l.push("Votre logo : à nous envoyer sur WhatsApp après le paiement");
+      l.push(`Anneaux : ${o.anneaux === "Autre" ? `${o.anneauxCouleur} (teinte à confirmer avec vous)` : "rouge"}`);
       l.push(`Embouts : ${(o.embouts || []).map((n) => `${n}. ${NOMS_EMBOUTS[n].replace(/ \(.*\)$/, "")}`).join(", ")}`);
       // Toujours les 4 ongles, blancs compris.
       const ong = Object.entries(NOMS_ONGLES).map(([f, nom]) => `${nom} en ${(o.ongles?.[f] || "blanc").toLowerCase()}`);
@@ -172,15 +174,6 @@ if (zone) {
       ? t.manque.replace("{x}", eurosPanier(Math.round(manque * 100) / 100))
       : t.offerte;
     zone.querySelector("#livraison-cout").textContent = manque > 0 ? t.cout : t.coutOfferte;
-    // WhatsApp : même panier, envoyé en message (hors Belgique, question…).
-    const lignes = ["Bonjour DM Atelier ! Je souhaite commander :"];
-    items.forEach((it) => {
-      lignes.push(`${it.qte} × ${CATALOGUE[it.type].nom} : ${eurosPanier(Panier.prixUnitaire(it) * it.qte)}`);
-      Panier.details(it).forEach((d) => lignes.push(`   ${d}`));
-    });
-    lignes.push(`Sous-total : ${eurosPanier(st)}`, "Livraison vers (pays et code postal) : ");
-    const wa = zone.querySelector("#panier-whatsapp");
-    if (wa && typeof waLien === "function") wa.href = waLien(lignes.join("\n"));
   };
   document.addEventListener("panier:change", rendre);
   rendre();

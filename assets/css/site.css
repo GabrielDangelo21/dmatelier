@@ -256,19 +256,7 @@ legend, .config label.titre { font-weight: 500; font-size: var(--t-s); margin-bo
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-/* Le message WhatsApp, tel qu'il arrive */
-.etapes .wrap { display: grid; gap: 3rem; }
-.message {
-  justify-self: start; max-width: 25rem; background: var(--surface); border-radius: 14px 14px 14px 4px;
-  padding: 1rem 1.2rem 1.4rem; box-shadow: 0 1px 0 rgba(75,46,36,.12); white-space: pre-line;
-  font-size: var(--t-s); line-height: 1.55; position: relative;
-}
-.message small { position: absolute; right: .8rem; bottom: .4rem; font-size: .7rem; color: var(--charbon-doux); }
-@media (min-width: 900px) {
-  .etapes .wrap { grid-template-columns: 7fr 4fr; align-items: end; }
-  .etapes ol { grid-template-columns: 1fr 1fr; gap: 2rem 1.75rem; }
-  .etapes .intro-section { grid-column: 1 / -1; }
-}
+@media (min-width: 900px) { .etapes ol { grid-template-columns: repeat(4, 1fr); gap: 2rem 1.75rem; } }
 
 /* Aperçu du logo de la cliente sur la face avant du support */
 .support-apercu { position: relative; margin: .2rem 0 0; border-radius: 4px; overflow: hidden; aspect-ratio: 820 / 295; background: var(--trait) center / cover no-repeat; }
@@ -433,3 +421,13 @@ legend, .config label.titre { font-weight: 500; font-size: var(--t-s); margin-bo
 @media (min-width: 1100px) { .grade-acc { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
 .acc-teaser-item { align-self: start; }
 @media (max-width: 719px) { .acc-teaser-item span { font-size: var(--t-xs); } .acc-teaser-item b { font-size: 1.1rem; } }
+
+/* WhatsApp : questions seulement, la commande se paie sur le site */
+.duvida a { display: inline-block; padding-block: .8rem; color: var(--charbon); font-weight: 500; }
+.anneau-autre { margin-top: 1rem; }
+.anneau-autre label { display: block; margin-bottom: .4rem; font-size: var(--t-s); }
+.anneau-autre .aviso { color: var(--charbon); font-weight: 500; }
+.merci .merci-logo { margin-top: 2rem; padding: 1.5rem; max-width: 40rem; background: var(--surface); border: 1px solid var(--trait); border-radius: 4px; }
+.merci-logo > * + * { margin-top: .9rem; }
+.merci-logo h2 { font-size: var(--t-l); }
+.logo-apos { margin-bottom: 1rem; padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--trait); border-radius: 4px; font-size: var(--t-s); font-weight: 500; }
