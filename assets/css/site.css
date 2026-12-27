@@ -13,6 +13,7 @@
   --lilas-encre: #4b2e24;  /* liens et focus */
   --bois: #c9a97e;         /* champagne : détails */
   --trait: #dccdb8;
+  --choisi: #2e7d46;       /* vert : embout choisi */
 
   --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --sans: "Montserrat", "Helvetica Neue", Arial, sans-serif;
@@ -334,7 +335,15 @@ legend, .config label.titre { font-weight: 500; font-size: var(--t-s); margin-bo
 }
 .embouts-grille .nom { font-size: var(--t-xs); font-weight: 500; line-height: 1.25; }
 .embouts-grille .nom small { display: block; font-size: .75rem; font-weight: 400; color: var(--charbon-doux); }
-.embouts-grille input:checked + label { border-color: var(--charbon); box-shadow: inset 0 0 0 1px var(--charbon); }
+/* Coin haut droit : cercle vide = pas choisi, coche verte = choisi. */
+.embouts-grille label::after {
+  content: ""; position: absolute; top: .55rem; right: .55rem; width: 1.6rem; height: 1.6rem; box-sizing: border-box;
+  border: 2px solid #fff; border-radius: 50%; background: rgb(0 0 0 / .18);
+}
+.embouts-grille input:checked + label::after {
+  background: var(--choisi) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 12.5 4.3 4.3 8.7-9.3'/%3E%3C/svg%3E") center / 90% no-repeat;
+}
+.embouts-grille input:checked + label { border-color: var(--choisi); box-shadow: inset 0 0 0 1px var(--choisi); }
 .embouts-grille input:checked + label img { opacity: 1; }
 .embouts-grille input:checked + label .num { background: var(--charbon); color: var(--blanc); border-color: var(--charbon); }
 .embouts-grille input:focus-visible + label { outline: 2px solid var(--lilas-encre); outline-offset: 2px; }

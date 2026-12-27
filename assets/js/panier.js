@@ -70,8 +70,10 @@ const Panier = {
       const l = [o.nom ? `Gravure « ${o.nom} » (+${CATALOGUE.kit.perso} €)` : "Kit normal, gravé Dayse Marques"];
       l.push(`Anneaux : ${(o.anneaux || "rouge").toLowerCase()}`);
       l.push(`Embouts : ${(o.embouts || []).map((n) => `${n}. ${NOMS_EMBOUTS[n].replace(/ \(.*\)$/, "")}`).join(", ")}`);
-      const ong = Object.entries(o.ongles || {}).filter(([, v]) => v).map(([f, v]) => `${NOMS_ONGLES[f] || f} en ${v.toLowerCase()}`);
-      l.push(ong.length ? `Ongles : ${ong.join(", ")} (+${CATALOGUE.kit.couleurs} €)` : "Ongles blancs");
+      // Toujours les 4 ongles, blancs compris.
+      const ong = Object.entries(NOMS_ONGLES).map(([f, nom]) => `${nom} en ${(o.ongles?.[f] || "blanc").toLowerCase()}`);
+      const colores = Object.values(o.ongles || {}).some(Boolean);
+      l.push(`Ongles${colores ? ` (+${CATALOGUE.kit.couleurs} €)` : ""} : ${ong.join(", ")}`);
       return l;
     }
     if (item.type === "jetons") {

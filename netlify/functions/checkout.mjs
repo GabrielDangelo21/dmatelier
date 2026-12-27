@@ -62,7 +62,7 @@ function ligne(item) {
       nom ? `Gravure « ${nom} »` : "Kit normal, gravé Dayse Marques",
       `Anneaux ${anneaux.toLowerCase()}`,
       `Embouts ${embouts.join("-")} : ${embouts.map((n) => EMBOUTS[n].replace(/ \(.*\)$/, "")).join(", ")}`,
-      avecCouleurs ? "Ongles : " + Object.entries(ongles).map(([f, v]) => `${ONGLES[f]} ${v.toLowerCase()}`).join(", ") : "Ongles blancs",
+      "Ongles : " + Object.entries(ONGLES).map(([f, n]) => `${n} ${(ongles[f] || "blanc").toLowerCase()}`).join(", "),
     ];
     return { nom: c.nom, description: d.join(". "), prix, qte, image: c.img, resume: `${qte}x kit | ${d.join(" | ")}` };
   }

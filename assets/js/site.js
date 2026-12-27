@@ -16,6 +16,8 @@ const TEXTES = {
     bonjour: "Bonjour DM Atelier ! Je souhaite commander :",
     produit: "Kit doigt de démonstration 3D (doigt 20 cm, 4 ongles, 6 embouts et support, 2 limes)",
     ongles: "Ongles en couleur",
+    onglesListe: "Ongles",
+    blanc: "blanc",
     embouts: "Embouts",
     logo: "Logo sur le support : je joins le fichier à ce message.",
     gravure: (nom) => `Gravure « ${nom} »`,
@@ -171,13 +173,24 @@ if (form) {
     majEmbouts();
   }));
   majEmbouts();
+  // Panier et WhatsApp : pas de commande sans les 6 embouts. Dit combien il en manque.
+  const emboutsComplets = () => {
+    const manque = EMBOUTS_KIT - embouts().length;
+    if (!cases.length || manque === 0) return true;
+    avisar(manque === 1 ? aviso.dataset.falta1 : aviso.dataset.falta.replace("{x}", manque));
+    form.querySelector("#embouts").scrollIntoView({ behavior: calme.matches ? "auto" : "smooth", block: "start" });
+    aviso.focus({ preventScroll: true });
+    return false;
+  };
+  form.querySelector("#commander").addEventListener("click", (e) => { if (!emboutsComplets()) e.preventDefault(); });
 
   const maj = () => {
     const nom = champ.value.trim();
-    const ongles = Object.entries(couleursOngles).filter(([, c]) => c).map(([f, c]) => `${nomsOngles[f]} en ${c.toLowerCase()}`).join(", ");
+    // Toujours les 4 ongles, blancs compris : sinon on croit qu'il en manque un.
+    const ongles = Object.entries(couleursOngles).map(([f, c]) => `${nomsOngles[f]} en ${(c || T.blanc || "").toLowerCase()}`).join(", ");
     const anneau = choisi("anneaux");
     const couleur = anneau.value === "Autre" ? T.autre : anneau.dataset.label.toLowerCase();
-    const perso = !!(nom || logoCharge), coul = !!ongles;
+    const perso = !!(nom || logoCharge), coul = Object.values(couleursOngles).some(Boolean);
     const total = PRIX.kit + (perso ? PRIX.perso : 0) + (coul ? PRIX.couleurs : 0);
     const eur = (n) => `${n} €`; // espace insécable : « 20 € » ne se coupe pas
     const prix = form.querySelector("#prix"), detail = form.querySelector("#prix-detail");
@@ -197,7 +210,7 @@ if (form) {
       ...(perso && T.perso ? [`${T.perso}${T.sep}+${eur(PRIX.perso)}`] : []),
       `${T.anneaux}${T.sep}${couleur}`,
       ...(cases.length && T.embouts ? [`${T.embouts}${T.sep}${cases.filter((c) => c.checked).map((c) => `${c.value}. ${c.dataset.nom}`).join(", ")}`] : []),
-      ...(coul && T.ongles ? [`${T.ongles} (+${eur(PRIX.couleurs)})${T.sep}${ongles}`] : []),
+      ...(ongles && T.onglesListe ? [`${T.onglesListe}${coul ? ` (+${eur(PRIX.couleurs)})` : ""}${T.sep}${ongles}`] : []),
       ...(logoCharge && T.logo ? [T.logo] : []),
       ...(T.total ? [`${T.total}${T.sep}${eur(total)}`] : []),
       T.livraison,
@@ -226,14 +239,8 @@ if (form) {
     // panier.js est chargé après ce fichier : on cherche Panier au moment du clic.
     ajouterKit.addEventListener("click", () => {
       if (typeof Panier === "undefined") return;
+      if (!emboutsComplets()) return;
       const choix = embouts();
-      if (cases.length && choix.length !== EMBOUTS_KIT) {
-        const manque = EMBOUTS_KIT - choix.length;
-        avisar(manque === 1 ? aviso.dataset.falta1 : aviso.dataset.falta.replace("{x}", manque));
-        form.querySelector("#embouts").scrollIntoView({ behavior: calme.matches ? "auto" : "smooth", block: "start" });
-        aviso.focus({ preventScroll: true });
-        return;
-      }
       const ongles = Object.fromEntries(Object.entries(couleursOngles).filter(([, c]) => c));
       Panier.ajouter({ type: "kit", qte: 1, opts: { nom: champ.value.trim(), anneaux: "Rouge", embouts: choix, ongles } });
       const ok = form.querySelector("#kit-ajoute");

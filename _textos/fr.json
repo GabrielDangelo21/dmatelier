@@ -205,6 +205,6 @@
   "emb_ajuda": "Choisissez 6 embouts parmi les 9. La sélection proposée est celle que j'utilise en formation : touchez un embout pour le retirer ou l'ajouter.",
   "emb_contador": "{n} / {total} embouts choisis",
   "emb_cheio": "Vous avez déjà 6 embouts. Retirez-en un pour en choisir un autre.",
-  "emb_falta1": "Il manque 1 embout : choisissez-en 6 pour ajouter le kit au panier.",
-  "emb_falta": "Il manque {x} embouts : choisissez-en 6 pour ajouter le kit au panier."
+  "emb_falta1": "Il manque 1 embout : choisissez-en 6 pour commander le kit.",
+  "emb_falta": "Il manque {x} embouts : choisissez-en 6 pour commander le kit."
 }
